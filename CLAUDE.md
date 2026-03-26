@@ -143,6 +143,26 @@ pnpm db:push      # Push schema changes (dev only)
 
 See `.env.example` for required variables. Never commit `.env.local`.
 
+## Design System
+
+Projekt używa design systemu z **Google Stitch**.
+
+- Wszystkie tokeny (kolory, typografia, spacing, cienie) są zdefiniowane jako CSS variables w `src/app/globals.css`
+- Przy implementacji UI zawsze korzystaj z tych zmiennych — nigdy nie hardcoduj kolorów HEX/RGB bezpośrednio w komponentach
+- Używaj klas Tailwind zmapowanych na tokeny (np. `bg-primary`, `text-muted-foreground`, `border-border`)
+- Gdy design ze Stitch pokazuje konkretny kolor, znajdź odpowiadającą mu zmienną CSS zamiast kopiować wartość
+- Komponenty buduj na bazie shadcn/ui — dostosowuj wygląd przez tokeny, nie przez nadpisywanie styli
+
+### Implementacja designu ze Stitch
+
+Gdy otrzymasz design (zdjęcie lub kod ze Stitch):
+1. Zidentyfikuj użyte tokeny (kolory, fonty, spacing, radius)
+2. Zmapuj je na istniejące zmienne CSS w `globals.css`
+3. Zbuduj layout używając komponentów shadcn/ui jako bazy
+4. Zachowaj proporcje i spacing z designu, tłumacząc je na klasy Tailwind
+
+Aby zaimportować nowy design system ze Stitch: `/design-system`
+
 ## Claude Code Slash Commands
 
 - `/feature [description]` — plan and implement a new feature
@@ -151,6 +171,7 @@ See `.env.example` for required variables. Never commit `.env.local`.
 - `/test [target]` — write tests for a file or feature
 - `/db-migration [description]` — create a Drizzle migration
 - `/component [name]` — scaffold a new component
+- `/design-system` — implement design system from Google Stitch
 
 ## Rules for AI-Assisted Development
 
