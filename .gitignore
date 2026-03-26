@@ -1,0 +1,29 @@
+# deps
+node_modules/
+.pnpm-store/
+
+# next.js
+.next/
+out/
+dist/
+
+# env
+.env
+.env.local
+.env.*.local
+
+# testing
+coverage/
+playwright-report/
+test-results/
+
+# misc
+.DS_Store
+*.pem
+*.log
+
+# drizzle
+drizzle/meta/
+
+# claude local config
+CLAUDE.local.md
