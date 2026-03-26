@@ -17,7 +17,7 @@ This file provides instructions and context for Claude Code when working in this
 | Language | TypeScript (strict mode) |
 | Styling | Tailwind CSS v4 + shadcn/ui |
 | ORM | Drizzle ORM |
-| Database | PostgreSQL (Neon) |
+| Database | PostgreSQL (Supabase) |
 | Auth | Better Auth |
 | Validation | Zod |
 | Server State | TanStack Query v5 |

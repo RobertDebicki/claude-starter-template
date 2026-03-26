@@ -28,13 +28,28 @@ cp .env.example .env.local
 Następnie wypełnij każdą zmienną:
 
 ### `DATABASE_URL`
-Connection string do PostgreSQL. Opcje:
-- **Neon** (zalecane): załóż darmowe konto na [neon.tech](https://neon.tech) → utwórz projekt → skopiuj "Connection string"
-  ```
-  DATABASE_URL="postgresql://user:pass@ep-xxx.eu-central-1.aws.neon.tech/neondb?sslmode=require"
-  ```
-- **Supabase**: Settings → Database → Connection string (URI mode)
-- **Lokalne Postgres**: `DATABASE_URL="postgresql://postgres:password@localhost:5432/myapp"`
+Connection string do Supabase PostgreSQL.
+
+**Jak uzyskać (krok po kroku):**
+1. Wejdź na [supabase.com](https://supabase.com) i utwórz darmowe konto
+2. Kliknij **New project** → wybierz nazwę i region (najlepiej `eu-central-1`)
+3. Zapamiętaj hasło do bazy (lub wygeneruj nowe) — będzie potrzebne za chwilę
+4. Poczekaj ~2 minuty na inicjalizację projektu
+5. Przejdź do **Settings → Database → Connection string**
+6. Wybierz tryb połączenia:
+   - **Transaction** — dla Vercel/serverless (wiele krótkich połączeń)
+   - **Session** — dla lokalnego dev lub VPS (jedno długie połączenie)
+7. Skopiuj URI i wklej hasło w miejsce `[YOUR-PASSWORD]`
+
+```
+# Tryb Transaction (Vercel/serverless):
+DATABASE_URL="postgresql://postgres.[ref]:[password]@aws-0-eu-central-1.pooler.supabase.com:6543/postgres"
+
+# Tryb Session (lokalny dev / VPS):
+DATABASE_URL="postgresql://postgres.[ref]:[password]@aws-0-eu-central-1.pooler.supabase.com:5432/postgres"
+```
+
+> Dla lokalnego dev możesz używać trybu Session. Na Vercel użyj Transaction.
 
 ### `BETTER_AUTH_SECRET`
 Losowy 32-bajtowy klucz. Wygeneruj komendą:
